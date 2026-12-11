@@ -1,1 +1,12 @@
+                          List of roles
+ Role name   |                         Attributes                         
+-------------+------------------------------------------------------------
+ postgres    | Superuser, Create role, Create DB, Replication, Bypass RLS
+ viewer_role | 
+ worker_role | 
 
+-- Проверка ограничений для viewer_role:
+SET ROLE viewer_role;
+DELETE FROM service_center.clients WHERE id = 1;
+ERROR:  permission denied for table clients
+RESET ROLE;
