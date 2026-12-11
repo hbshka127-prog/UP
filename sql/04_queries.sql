@@ -1,0 +1,66 @@
+-- sql/04_queries.sql
+
+-- Запрос 1
+SELECT id, name, phone FROM service_center.clients;
+
+-- Запрос 2
+SELECT name, device_type, model, serial_number 
+FROM service_center.devices 
+WHERE brand = 'Huawei';
+
+-- Запрос 3
+SELECT id, name, received_at, completion_date 
+FROM service_center.repair_orders 
+WHERE status = 'completed';
+
+-- Запрос 4
+SELECT r.id AS order_id, c.name AS client_name, d.name AS device_name, r.status
+FROM service_center.repair_orders r
+JOIN service_center.devices d ON r.device_id = d.id
+JOIN service_center.clients c ON d.client_id = c.id;
+
+-- Запрос 5
+SELECT e.name AS employee_name, COUNT(r.id) AS total_orders
+FROM service_center.employees e
+LEFT JOIN service_center.repair_orders r ON e.id = r.employee_id
+GROUP BY e.id, e.name
+ORDER BY total_orders DESC;
+
+-- Запрос 6
+SELECT r.id AS order_id, SUM(os.quantity * os.unit_price) AS total_revenue
+FROM service_center.repair_orders r
+JOIN service_center.order_services os ON r.id = os.order_id
+GROUP BY r.id
+ORDER BY total_revenue DESC;
+
+-- Запрос 7
+SELECT s.name AS service_name, SUM(os.quantity) AS times_ordered
+FROM service_center.services s
+JOIN service_center.order_services os ON s.id = os.service_id
+GROUP BY s.id, s.name
+ORDER BY times_ordered DESC
+LIMIT 3;
+
+-- Запрос 8
+SELECT AVG(order_total) AS average_completed_order_cost
+FROM (
+    SELECT r.id, SUM(os.quantity * os.unit_price) AS order_total
+    FROM service_center.repair_orders r
+    JOIN service_center.order_services os ON r.id = os.order_id
+    WHERE r.status = 'completed'
+    GROUP BY r.id
+) AS subquery;
+
+-- Запрос 9
+SELECT c.name AS client_name, COUNT(d.id) AS device_count
+FROM service_center.clients c
+JOIN service_center.devices d ON c.id = d.client_id
+GROUP BY c.id, c.name
+HAVING COUNT(d.id) > 1;
+
+-- Запрос 10
+SELECT r.id AS order_id, r.status, s.name AS service_name
+FROM service_center.repair_orders r
+JOIN service_center.order_services os ON r.id = os.order_id
+JOIN service_center.services s ON os.service_id = s.id
+WHERE s.name = 'Диагностика';
