@@ -1,1 +1,23 @@
+$ pg_dump -U postgres -d service_center_db -F c -b -v -f "backup/database.dump"
+pg_dump: dumping contents of table "service_center.clients"
+pg_dump: dumping contents of table "service_center.devices"
+pg_dump: dumping contents of table "service_center.employees"
+pg_dump: dumping contents of table "service_center.order_services"
+pg_dump: dumping contents of table "service_center.repair_orders"
+pg_dump: dumping contents of table "service_center.services"
 
+$ dropdb -U postgres service_center_db
+$ createdb -U postgres service_center_db
+$ pg_restore -U postgres -d service_center_db -v "backup/database.dump"
+pg_restore: creating TABLE "service_center.clients"
+pg_restore: creating TABLE "service_center.devices"
+pg_restore: creating TABLE "service_center.employees"
+pg_restore: creating TABLE "service_center.order_services"
+pg_restore: creating TABLE "service_center.repair_orders"
+pg_restore: creating TABLE "service_center.services"
+pg_restore: processing data for table "service_center.clients"
+pg_restore: processing data for table "service_center.devices"
+pg_restore: processing data for table "service_center.employees"
+pg_restore: processing data for table "service_center.order_services"
+pg_restore: processing data for table "service_center.repair_orders"
+pg_restore: processing data for table "service_center.services"
