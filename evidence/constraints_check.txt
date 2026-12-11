@@ -1,1 +1,18 @@
+$ psql -h localhost -U postgres -d service_center_db -f tests/01_constraints_check.sql
+SET search_path TO service_center;
+SET
+SELECT (SELECT COUNT(*) FROM clients) AS clients... 
 
+
+INSERT INTO repair_orders ... ERROR: insert or update on table "repair_orders" violates foreign key constraint "repair_orders_device_id_fkey"
+DETAIL: Key (device_id)=(999999) is not present in table "devices".
+
+INSERT INTO order_services ... ERROR: insert or update on table "order_services" violates foreign key constraint "order_services_order_id_fkey"
+DETAIL: Key (order_id)=(999999) is not present in table "repair_orders".
+
+INSERT INTO clients ... ERROR: duplicate key value violates unique constraint "clients_phone_key"
+DETAIL: Key (phone)=(+79990000001) already exists.
+
+UPDATE repair_orders SET status = 'completed', completion_date = NULL WHERE id = 1; 
+ERROR: new row for relation "repair_orders" violates check constraint "chk_completion"
+DETAIL: Failing row contains (1, 1, 1, Ремонт техники, 2026-12-01, 2026-12-04, null, completed, Описание поломки для заказа 1).
