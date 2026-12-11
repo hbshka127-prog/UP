@@ -1,8 +1,6 @@
 $ psql -h localhost -U postgres -d service_center_db -f tests/01_constraints_check.sql
 SET search_path TO service_center;
 SET
-SELECT (SELECT COUNT(*) FROM clients) AS clients... 
-
 
 INSERT INTO repair_orders ... ERROR: insert or update on table "repair_orders" violates foreign key constraint "repair_orders_device_id_fkey"
 DETAIL: Key (device_id)=(999999) is not present in table "devices".
