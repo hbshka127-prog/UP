@@ -1,1 +1,18 @@
-
+$ psql -h localhost -U postgres -d service_center_db -f sql/05_dml_transactions.sql
+BEGIN
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+COMMIT
+BEGIN
+UPDATE 1
+COMMIT
+BEGIN
+DELETE 1
+(0 rows)
+ROLLBACK
+BEGIN
+UPDATE repair_orders SET status = 'completed', completion_date = NULL WHERE id = 1;
+ERROR:  new row for relation "repair_orders" violates check constraint "chk_completion"
+ROLLBACK
